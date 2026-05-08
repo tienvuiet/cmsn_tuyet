@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 🎂</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEARTS BACKGROUND ===== -->
+  <div id="hearts-container"></div>
+
+  <!-- ===== SPARKLES ===== -->
+  <div id="sparkles-container"></div>
+
+  <!-- ===== SCREEN 0: HEART INTRO ===== -->
+  <section id="screen-heart" class="screen active">
+    <div class="heart-intro-wrap">
+      <div id="big-heart" class="big-heart" title="Bấm để bắt đầu">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="hg" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#ff8fc0"/>
+              <stop offset="100%" stop-color="#e6005c"/>
+            </radialGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <path d="M50 82 C50 82 8 52 8 28 C8 14 18 5 30 5 C38 5 45 9 50 16 C55 9 62 5 70 5 C82 5 92 14 92 28 C92 52 50 82 50 82Z"
+                fill="url(#hg)" filter="url(#glow)"/>
+        </svg>
+        <!-- Ripple rings -->
+        <span class="ripple r1"></span>
+        <span class="ripple r2"></span>
+        <span class="ripple r3"></span>
+      </div>
+      <p class="heart-hint">Mày chạm vào nhaa!! 💕</p>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 1: COUNTDOWN ===== -->
+  <section id="screen-countdown" class="screen">
+    <div class="card countdown-card">
+      <p class="subtitle-text">✨ Happy Birthday To You ✨</p>
+      <div id="countdown-display" class="countdown-display">
+        <span id="hours">00</span><span class="sep">:</span><span id="minutes">00</span><span class="sep">:</span><span id="seconds">00</span>
+      </div>
+      <p class="countdown-hint">Đang đếm ngược đến khoảnh khắc đặc biệt...</p>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 2: BIRTHDAY GREETING ===== -->
+  <section id="screen-greeting" class="screen">
+    <div class="card greeting-card">
+      <div class="cake-icon">🎂</div>
+      <h1 class="birthday-title">Happy Birthday!</h1>
+      <p class="greeting-sub">Chúc mừng sinh nhật Tuyết 💕</p>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 3: PHOTO GALLERY (collage) ===== -->
+  <section id="screen-gallery" class="screen">
+    <div id="gallery-collage" class="gallery-collage"></div>
+  </section>
+
+  <!-- ===== SCREEN 4: LOVE LETTER ===== -->
+  <section id="screen-letter" class="screen">
+    <div class="letter-card">
+      <div class="letter-header">
+        <span class="letter-icon">💌</span>
+        <h2 class="letter-title">Gửi Tuyết</h2>
+      </div>
+      <div class="letter-body-wrap">
+        <div id="letter-body" class="letter-body"></div>
+      </div>
+      <div class="letter-footer">
+        <span>Sinh nhật vui vẻ ❤️</span>
+      </div>
+      <div class="letter-close-wrap">
+        <button id="btn-close-letter" class="btn-close-letter">Đóng thư nè 💌</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 5: PHOTO STREAM ===== -->
+  <section id="screen-stream" class="screen">
+    <div id="stream-container" class="stream-container"></div>
+    <div class="stream-overlay-text">
+      <span>💖 Sinh nhật vui vẻ 💖</span>
+    </div>
+  </section>
+
+  <!-- ===== NHẠC NỀN ===== -->
+  <audio id="bg-music" src="cmsn.mp3" loop preload="auto"></audio>
+
+  <!-- ===== NÚT BẬT NHẠC (góc phải) ===== -->
+  <button id="btn-music" class="btn-music" title="Bật/tắt nhạc">🔇</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
